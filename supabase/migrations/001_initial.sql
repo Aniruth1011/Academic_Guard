@@ -1,0 +1,9 @@
+create extension if not exists pgcrypto;
+create type video_classification as enum ('ACADEMIC','TECHNICAL','ENTERTAINMENT','AMBIGUOUS');
+create table if not exists devices (id uuid primary key default gen_random_uuid(), user_id uuid not null, name text not null, token_hash text not null unique, revoked_at timestamptz, last_seen_at timestamptz, created_at timestamptz default now());
+create table if not exists video_submissions (id uuid primary key default gen_random_uuid(), video_id text not null, canonical_url text not null, title text not null, description text not null default '', transcript text, classification video_classification not null default 'AMBIGUOUS', academic_relevance numeric not null default 0, educational_value numeric not null default 0, entertainment_first boolean not null default false, explanation text not null, human_approved boolean not null default false, revoked_at timestamptz, approved_by uuid, approved_at timestamptz, created_at timestamptz default now());
+create unique index if not exists one_active_approval_per_video on video_submissions(video_id) where human_approved=true and revoked_at is null;
+create table if not exists instagram_usage (device_id uuid references devices(id), usage_date date not null, seconds integer not null check(seconds >= 0), updated_at timestamptz default now(), primary key(device_id,usage_date));
+create table if not exists audit_logs (id uuid primary key default gen_random_uuid(), actor_id uuid, action text not null, target_type text, target_id text, metadata jsonb not null default '{}', created_at timestamptz default now());
+alter table devices enable row level security; alter table video_submissions enable row level security; alter table instagram_usage enable row level security; alter table audit_logs enable row level security;
+-- API uses a service role and performs all authorization checks; clients receive no direct table access.

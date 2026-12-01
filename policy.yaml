@@ -1,0 +1,17 @@
+product: ACADEMIA_GUARD
+timezone: America/Los_Angeles
+instagram:
+  blocking_enabled: true
+  block_only: [reels]
+  daily_seconds: 900
+  block_paths: [/reel, /reels, /stories, /explore]
+youtube:
+  mode: convenience
+  default: deny-for-entertainment
+  approved_unit: video_id
+  allow_high_confidence_auto_check: true
+  allow_human_approval: true
+  block_shorts: true
+  block_recommendations: true
+  block_search: true
+  ai_failure: block

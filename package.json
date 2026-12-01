@@ -1,0 +1,12 @@
+{
+  "name": "academia-guard",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev:api": "node --env-file=.env --import tsx apps/api/src/server.ts",
+    "dev:portal": "npm --workspace apps/portal run dev",
+    "build:extension": "node apps/extension/build.mjs"
+  },
+  "devDependencies": { "tsx": "^4.19.2", "typescript": "^5.7.2", "@types/node": "^22.10.5", "@types/react": "^19.0.3", "@types/react-dom": "^19.0.2" }
+}

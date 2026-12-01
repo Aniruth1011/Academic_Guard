@@ -1,0 +1,1 @@
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body style={{margin:0,fontFamily:'system-ui',background:'#f4f7fb',color:'#132238'}}>{children}</body></html>}

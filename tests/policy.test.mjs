@@ -1,0 +1,7 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+const p=await import('../packages/policy/src/index.js');
+test('all youtube navigation requires the server study gate',()=>{assert.equal(p.decideUrl('https://youtube.com/',new Set(),0),'BLOCK');assert.equal(p.decideUrl('https://youtube.com/results?search_query=parallel+computing',new Set(),0),'BLOCK');assert.equal(p.decideUrl('https://youtube.com/shorts/abc',new Set(),0),'BLOCK')});
+test('only individually approved video IDs are allowed',()=>{assert.equal(p.decideUrl('https://youtube.com/watch?v=abc',new Set(),0),'BLOCK');assert.equal(p.decideUrl('https://youtube.com/watch?v=abc',new Set(['abc']),0),'ALLOW')});
+test('instagram allows non-reels and blocks reels',()=>{assert.equal(p.decideUrl('https://instagram.com/reels/x',new Set(),0),'BLOCK');assert.equal(p.decideUrl('https://instagram.com/?hl=en',new Set(),0),'ALLOW');assert.equal(p.decideUrl('https://instagram.com/stories/x',new Set(),0),'ALLOW');assert.equal(p.decideUrl('https://instagram.com/p/x',new Set(),0),'ALLOW')});
+test('instagram stories do not consume the access gate',()=>{assert.equal(p.decideUrl('https://instagram.com/stories/job/x',new Set(),900),'ALLOW')});
+test('entertainment and ambiguous classifications cannot approve',()=>{assert.equal(p.approvalAllowed('ENTERTAINMENT',true),false);assert.equal(p.approvalAllowed('AMBIGUOUS',true),false);assert.equal(p.approvalAllowed('ACADEMIC',false),false);assert.equal(p.approvalAllowed('TECHNICAL',true),true)});

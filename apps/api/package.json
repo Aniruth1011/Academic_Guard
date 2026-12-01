@@ -1,0 +1,1 @@
+{"name":"@academia-guard/api","private":true,"type":"module","scripts":{"dev":"node --env-file=../../.env --import tsx src/server.ts"},"dependencies":{"@academia-guard/policy":"*"}}

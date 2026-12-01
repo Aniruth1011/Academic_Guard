@@ -1,0 +1,2 @@
+import { cp, mkdir } from 'node:fs/promises';
+await mkdir('dist/extension/rules',{recursive:true}); await mkdir('dist/extension/icons',{recursive:true}); await cp('apps/extension/manifest.json','dist/extension/manifest.json'); await cp('apps/extension/src','dist/extension/src',{recursive:true}); await cp('apps/extension/rules','dist/extension/rules',{recursive:true}); await cp('apps/extension/icons','dist/extension/icons',{recursive:true}); console.log('Built dist/extension');

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "incognito": "spanning",
+  "name": "ACADEMIA GUARD",
+  "version": "0.1.1",
+  "description": "Fail-closed academic-only web policy enforcement.",
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["https://*.youtube.com/*", "https://youtu.be/*", "https://*.instagram.com/*", "https://reddit.com/*", "https://*.reddit.com/*"],
+  "background": {"service_worker":"src/background.js","type":"module"},
+  "declarative_net_request": {"rule_resources":[{"id":"static-blocks","enabled":true,"path":"rules/static.json"}]},
+  "action": {"default_title":"ACADEMIA GUARD","default_popup":"src/popup.html"},
+  "icons": {"16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png","128":"icons/icon128.png"},
+  "content_scripts": [{"matches":["https://*.youtube.com/*","https://youtu.be/*","https://*.instagram.com/*","https://reddit.com/*","https://*.reddit.com/*"],"js":["src/content.js"],"run_at":"document_start"}]
+}
